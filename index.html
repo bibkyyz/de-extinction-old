@@ -44,9 +44,9 @@ nav a.on{color:#0b1418;background:rgba(255,255,255,.92)}
 
 /* HERO */
 .hero{min-height:100svh;display:grid;align-items:center;padding-top:90px;overflow:hidden;background:radial-gradient(ellipse at 70% 40%,#123f4e 0,#071c24 62%)}
-#dna{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%)}
+#dna{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
 .hero .wrap{position:relative;width:100%;pointer-events:none}
-.hero .copy{max-width:600px;pointer-events:auto}
+.hero .copy{max-width:560px;pointer-events:auto}
 .hud{display:flex;gap:28px;flex-wrap:wrap;margin:26px 0 22px}
 .hud div{font-size:14px;color:var(--muted)}
 .hud b{display:block;font-family:"Unbounded";font-size:44px;line-height:1;color:var(--ice)}
@@ -453,7 +453,7 @@ let hit=null;
 try{
  const cv=$('dna'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
  R.setPixelRatio(Math.min(devicePixelRatio,2));
- const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.1,100);C.position.set(0,0,40);
+ const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.1,100);C.position.set(0,0,30);
  S.add(new THREE.AmbientLight(0x88bbcc,.7));const L=new THREE.PointLight(0xffffff,1.2);L.position.set(8,10,14);S.add(L);
  const G=new THREE.Group();S.add(G);
  const N=34,base=[0x7fd8e6,0x2f8fa6,0xe8d3a0,0x9cbfc8],rungs=[];
@@ -470,7 +470,7 @@ try{
   G.add(rg);rungs.push(rg);
  }
  G.rotation.z=.35;
- function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();G.position.x=w>900?Math.min(9,w/150):0}
+ function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();G.position.x=w>900?8:0}
  new ResizeObserver(size).observe(cv);size();
  let drag=false,lx=0,vy=.004;
  cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;cv.style.cursor='grabbing'});
